@@ -12,7 +12,9 @@ module.exports.createReview=async (req, res) => {
     await listing.save();
     req.flash("success", "New review Created");
 
-    res.redirect(`/listings/${listing._id}`);
+    req.session.save(() => {
+      res.redirect(`/listings/${listing._id}`);
+    });
 }
 
 module.exports.destroyReview=async (req, res) => {
@@ -21,5 +23,7 @@ module.exports.destroyReview=async (req, res) => {
         await Listings.findByIdAndUpdate(id, { $pull: { reviews: reviewId } });
         await Reviews.findByIdAndDelete(reviewId);
         req.flash("success", "review Deleted");
-        res.redirect(`/listings/${id}`);
+        req.session.save(() => {
+          res.redirect(`/listings/${id}`);
+        });
 }

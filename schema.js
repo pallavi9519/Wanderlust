@@ -8,8 +8,9 @@ module.exports.listingSchema=Joi.object({
         country:Joi.string().required(),
         price:Joi.number().required().min(0),
         image: Joi.object({
-  url: Joi.string().uri().required()
-}).required()   
+  url: Joi.string().required(),
+  filename: Joi.string().required()
+}).optional()   
     }).required(),
 });
 

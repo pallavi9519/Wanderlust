@@ -1,25 +1,22 @@
 <style>
-/* Navbar base styling */
 .navbar {
-  background-color: #fff; /* Light background for clarity */
-  border-bottom: 1px solid #ddd; /* subtle bottom border */
-  box-shadow: 0 2px 4px rgba(0,0,0,0.05); /* soft shadow */
+  background-color: #fff; 
+  border-bottom: 1px solid #ddd; 
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05); 
   padding: 0.5rem 1rem;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* Navbar brand icon */
 .navbar-brand i {
   font-size: 1.5rem;
-  color: #fe424d; /* match brand red */
+  color: #fe424d; 
   transition: color 0.3s ease;
 }
 
 .navbar-brand i:hover {
-  color: #d9363e; /* slightly darker on hover */
+  color: #d9363e; 
 }
 
-/* Nav links */
 .nav-link {
   color: #333;
   font-weight: 500;
@@ -32,7 +29,6 @@
   text-decoration: underline;
 }
 
-/* Search input */
 .search-inp {
   border-radius: 25px;
   padding: 0.5rem 1.5rem;
@@ -48,7 +44,6 @@
   box-shadow: 0 0 5px rgba(254, 66, 77, 0.5);
 }
 
-/* Search button */
 .search-btn {
   background-color: #fe424d;
   color: #fff;
@@ -68,12 +63,10 @@
   color: #fff;
 }
 
-/* Icon inside button */
 .search-btn i {
   font-size: 1.1rem;
 }
 
-/* Adjust spacing on small screens */
 @media (max-width: 576px) {
   .search-inp {
     width: 150px;
@@ -94,31 +87,35 @@
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-      <div class="navbar-nav">
+      <div class="navbar-nav me-auto align-items-center">
         <a class="nav-link" href="/listings">Explore</a>
       </div>
-      <div class="navbar-nav ms-auto">
-  <form class="d-flex" role="search" action="/listings" method="GET">
-    <input
-      class="form-control me-2 search-inp"
-      type="search"
-      name="search"
-      placeholder="Search destinations"
-    />
-    <button class="btn search-btn" type="submit">
-      <i class="fa-solid fa-magnifying-glass"></i> Search
-    </button>
-  </form>
-</div>
-      <div class="navbar-nav ms-auto">
-    <a class="nav-link" href="/listings/new">Airbnb your home</a>
-  <% if (!currUser) { %>
-    <a class="nav-link" href="/signup"><b>Sign up</b></a>
-    <a class="nav-link" href="/login"><b>Log in</b></a>
-  <% } else { %>
-    <a class="nav-link" href="/logout"><b>Log out</b></a>
-  <% } %>
-</div>
+      <div class="navbar-nav mx-auto my-2 my-md-0">
+        <form class="d-flex" role="search" action="/listings" method="GET">
+          <input
+            class="form-control me-2 search-inp"
+            type="search"
+            name="search"
+            placeholder="Search destinations"
+          />
+          <button class="btn search-btn" type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i> Search
+          </button>
+        </form>
+      </div>
+      <div class="navbar-nav ms-auto align-items-center">
+        <% if (typeof currUser === 'undefined' || !currUser) { %>
+          <a class="nav-link" href="/listings/new">Airbnb your home</a>
+          <a class="nav-link" href="/signup"><b>Sign up</b></a>
+          <a class="nav-link" href="/login"><b>Log in</b></a>
+        <% } else { %>
+          <% if (currUser.role === 'host') { %>
+            <a class="nav-link" href="/listings/new">Airbnb your home</a>
+          <% } %>
+          <a class="nav-link" href="/dashboard"><b>Dashboard</b></a>
+          <a class="nav-link" href="/logout"><b>Log out</b></a>
+        <% } %>
+      </div>
     </div>
   </div>
 </nav>

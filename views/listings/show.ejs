@@ -109,16 +109,13 @@
   </div>
   </div>
 <script>
-  // Step 1: Create the map
   const map = L.map('map').setView([40, -74.5], 9); // [lat, lng], zoom level
-
-  // Step 2: Add tile layer (OpenStreetMap — no token required)
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '© OpenStreetMap contributors'
   }).addTo(map);
 
-  // Step 3: (Optional) Add a marker
+  // Add a marker
   L.marker([40, -74.5])
     .addTo(map)
     .bindPopup(`<h4><%=listing.title%></h4><p>Exact location will be provided after booking</p>`)

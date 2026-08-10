@@ -6,7 +6,7 @@ const User = require("../models/user.js");
 const MONGO_URL=process.env.ATLASDB_URL || "mongodb://127.0.0.1:27017/wanderlust"
 main().
 then(()=>{
-    console.log("connected to BP");
+    console.log("connected to DB");
 })
 .catch((err)=>{
  console.log(err);
@@ -24,7 +24,8 @@ const initDB =async()=>{
     // Create a demo user
     const demoUser = new User({
         email: "demo@example.com",
-        username: "demouser"
+        username: "demouser",
+        role: "host"
     });
     
     const registeredUser = await User.register(demoUser, "demopassword");

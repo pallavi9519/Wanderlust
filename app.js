@@ -14,13 +14,14 @@ const passport = require("passport");
 const LocalStrategy = require("passport-local");
 const ExpressError = require("./utils/ExpressError.js");
 
+const { checkHostFirstListing } = require("./middleware.js");
 const listingRouter = require("./routes/listing.js");
 const MongoStore = require('connect-mongo').default;
 const reviewRouter = require("./routes/reviews.js");
 const userRouter = require("./routes/user.js");
 const User = require("./models/user.js");
 
-const dbUrl = process.env.ATLASDB_URL;
+const dbUrl = process.env.ATLASDB_URL || "mongodb://127.0.0.1:27017/wanderlust";
 
 app.engine("ejs", ejsMate);
 app.set("view engine", "ejs");
@@ -35,7 +36,9 @@ main()
   .catch(err => console.log(err));
 
 async function main() {
-  await mongoose.connect(dbUrl);
+  await mongoose.connect(dbUrl, {
+    serverSelectionTimeoutMS: 5000,
+  });
 }
 const store = MongoStore.create({
   mongoUrl: dbUrl,
@@ -50,12 +53,11 @@ store.on("error", (err) => {
 
 const sessionOptions = {
   store,
-  secret: process.env.SECRET,
+  secret: process.env.SECRET || "mysupersecretcode",
   resave: false,
   saveUninitialized: true,
   cookie: {
-    expires: Date.now() + 72460601000,
-    maxAge: 72460601000,
+    maxAge: 7 * 24 * 60 * 60 * 1000,
     httpOnly: true,
   },
 };
@@ -69,10 +71,12 @@ passport.use(new LocalStrategy(User.authenticate()));
 passport.serializeUser(User.serializeUser());
 passport.deserializeUser(User.deserializeUser());
 
+app.use(checkHostFirstListing);
+
 app.use((req, res, next) => {
   res.locals.success = req.flash("success");
   res.locals.error = req.flash("error");
-  res.locals.currUser = req.user;
+  res.locals.currUser = req.user || null;
   next();
 });
 
@@ -90,9 +94,12 @@ app.use((req, res, next) => {
 
 app.use((err, req, res, next) => {
   const { statusCode = 500, message = "Something went wrong" } = err;
+  res.locals.success = res.locals.success || [];
+  res.locals.error = res.locals.error || [];
+  res.locals.currUser = res.locals.currUser || null;
   res.status(statusCode).render("error.ejs", { message });
 });
-console.log(process.env.ATLASDB_URL);
+
 app.listen(8080, () => {
   console.log("Server running on 8080");
 });

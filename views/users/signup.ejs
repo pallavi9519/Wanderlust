@@ -35,7 +35,38 @@
           required
         />
       </div>
-      <button class="btn btn-success">Signup</button>
+      <div class="mb-3">
+        <label class="form-label d-block"><b>Choose your role:</b></label>
+        <div class="form-check mb-1">
+          <input
+            class="form-check-input"
+            type="radio"
+            name="role"
+            id="roleGuest"
+            value="guest"
+            required
+          />
+          <label class="form-check-label" for="roleGuest">
+            Guest
+          </label>
+        </div>
+        <div class="form-check">
+          <input
+            class="form-check-input"
+            type="radio"
+            name="role"
+            id="roleHost"
+            value="host"
+            required
+          />
+          <label class="form-check-label" for="roleHost">
+            Host
+          </label>
+          <div class="invalid-feedback">Please select a role.</div>
+        </div>
+      </div>
+      <button class="btn btn-success">Register</button>
     </form>
   </div>
 </div>
+
